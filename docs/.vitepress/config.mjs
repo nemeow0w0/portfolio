@@ -9,7 +9,7 @@ export default defineConfig({
   cleanUrls: true, // /about แทน /about.html
   appearance: false, // ใช้แค่โหมดสว่าง (พื้นขาว)
   head: [
-    ['link', { rel: 'icon', type: 'image/pngl', href: '/meow.png' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/meow.png' }],
     // emoji: Google ส่งไฟล์แบบที่แต่ละ browser แสดงได้ (ไฟล์ที่โหลดมาเก็บเองขึ้นเป็นช่องว่างบน Chrome ใน Windows)
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap' }]
