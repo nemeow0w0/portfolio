@@ -1,28 +1,83 @@
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "My Awesome Project",
-  description: "A VitePress Site",
+  lang: 'th',
+  title: 'NemeowOwO',
+  description: 'ผลงานและบทความของ fullstack developer ที่กำลังย้ายมาทำ DevSecOps',
+  cleanUrls: true, // /about แทน /about.html
+  appearance: false, // ใช้แค่โหมดสว่าง (พื้นขาว)
+  head: [
+    ['link', { rel: 'icon', type: 'image/png', href: '/meow.png' }],
+    // emoji: Google ส่งไฟล์แบบที่แต่ละ browser แสดงได้ (ไฟล์ที่โหลดมาเก็บเองขึ้นเป็นช่องว่างบน Chrome ใน Windows)
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap' }]
+  ],
+
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
-    nav: [
-      { text: 'Home', link: '/' },
-      { text: 'Examples', link: '/markdown-examples' }
-    ],
+    logo: '/meow.png',
+
+    // VitePress สร้างไฟล์ข้อมูลค้นหาให้ ส่วนช่องค้นหาเป็นของเราเอง (theme/components/NavSearch.vue)
+    // เก็บเนื้อหา (text) ไว้ด้วย เพื่อค้นแบบหาข้อความตรงๆ ซึ่งใช้กับภาษาไทยได้โดยไม่ต้องตัดคำ
+    search: {
+      provider: 'local',
+      options: {
+        miniSearch: {
+          options: { storeFields: ['title', 'titles', 'text'] }
+        }
+      }
+    },
 
     sidebar: [
       {
-        text: 'Examples',
+        text: 'เริ่มตรงนี้',
+        items: [{ text: '👋 หน้าแรก', link: '/' }]
+      },
+      {
+        text: 'ผลงาน',
         items: [
-          { text: 'Markdown Examples', link: '/markdown-examples' },
-          { text: 'Runtime API Examples', link: '/api-examples' }
+          { text: '🔑 repo-leak-scanner', link: '/projects/repo-leak-scanner' },
+          { text: '🔒 headercheck', link: '/projects/headercheck' },
+          { text: '🔗 shortlink', link: '/projects/shortlink' }
         ]
+      },
+      {
+        text: 'บทความ',
+        items: [
+          { text: '💻 Dev', link: '/articles/dev' },
+          { text: '🧰 Tools', link: '/articles/tools' }
+        ]
+      },
+      {
+        text: 'ติดต่อ',
+        items: [{ text: '🐱 เกี่ยวกับฉัน', link: '/about' }]
       }
     ],
 
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/vuejs/vitepress' }
-    ]
+    outline: { level: [2, 3], label: 'ในหน้านี้' },
+    docFooter: { prev: 'ก่อนหน้า', next: 'ถัดไป' },
+    sidebarMenuLabel: 'เมนู',
+    returnToTopLabel: 'กลับขึ้นบนสุด',
+    notFound: {
+      title: 'ไม่พบหน้านี้',
+      quote: 'ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว',
+      linkText: 'กลับหน้าแรก'
+    },
+
+    socialLinks: [{ icon: 'github', link: 'https://github.com/nemeow0w0' }]
+  },
+
+  // ใช้ช่องค้นหาของเราแทนของ VitePress
+  // https://vitepress.dev/guide/extending-default-theme#overriding-internal-components
+  vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^.*\/VPNavBarSearch\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/NavSearch.vue', import.meta.url))
+        }
+      ]
+    }
   }
 })

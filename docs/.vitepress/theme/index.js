@@ -1,17 +1,18 @@
-// https://vitepress.dev/guide/custom-theme
+// https://vitepress.dev/guide/extending-default-theme
 import { h } from 'vue'
-import DefaultTheme from 'vitepress/theme'
-import './style.css'
+// theme-without-fonts = ไม่โหลดฟอนต์ Inter ที่ VitePress แถมมา เพราะเราใช้ Roboto แทน
+import DefaultTheme from 'vitepress/theme-without-fonts'
 
-/** @type {import('vitepress').Theme} */
+// Roboto เก็บไว้ในเว็บเราเอง ส่วน emoji ดึงจาก Google Fonts (ดูที่ head ใน config.mjs)
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/500.css'
+import '@fontsource/roboto/700.css'
+
+import './style.css'
+import Breadcrumb from './components/Breadcrumb.vue'
+
 export default {
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
-    })
-  },
-  enhanceApp({ app, router, siteData }) {
-    // ...
-  }
+  // แทรกแถบนำทางไว้เหนือเนื้อหาของทุกหน้า
+  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(Breadcrumb) })
 }
