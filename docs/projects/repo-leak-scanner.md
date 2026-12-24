@@ -15,7 +15,7 @@
   <div class="node"><img src="/icons/github.png" alt=""><b>GitHub</b><small>repo ที่ตั้งไว้</small></div>
   <div class="arrow down">clone ทุกวัน 10:00</div>
   <div class="node main"><img src="/icons/kubernetes.png" alt=""><b>scanner</b><small>CronJob + gitleaks</small></div>
-  <div class="branch">เจอจุดใหม่</div>
+  <div class="branch">เจอใหม่</div>
   <div class="node side"><img src="/icons/discord.svg" alt=""><b>Discord</b></div>
   <div class="arrow down">บันทึกผล</div>
   <div class="node"><img src="/icons/postgresql.png" alt=""><b>Postgres</b><small>ไม่เก็บตัวรหัส</small></div>

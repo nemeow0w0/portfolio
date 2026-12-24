@@ -500,12 +500,31 @@
 /* มือถือ: ลดขอบให้ 3 คอลัมน์พอดีจอ */
 @media (max-width: 480px) {
   .vp-doc .flow {
-    grid-template-columns: minmax(140px, 1fr) 68px 100px;
+    grid-template-columns: minmax(128px, 1fr) 60px 116px;
     padding: 20px 8px;
   }
 
   .vp-doc .flow .node {
     padding: 10px;
+  }
+
+  .vp-doc .flow .node.side {
+    grid-template-columns: 20px 1fr;
+    column-gap: 8px;
+  }
+
+  .vp-doc .flow .node.side img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .vp-doc .flow .node.side b {
+    font-size: 14px;
+  }
+
+  .vp-doc .flow .branch {
+    padding: 0 6px 8px 2px;
+    font-size: 11.5px;
   }
 }
 
