@@ -65,17 +65,24 @@ export default defineConfig({
       linkText: 'กลับหน้าแรก'
     },
 
+    // ไอคอน GitHub ข้างช่องค้นหา (แสดงทุกขนาดจอ ตั้งไว้ใน style.css)
     socialLinks: [{ icon: 'github', link: 'https://github.com/nemeow0w0' }]
   },
 
-  // ใช้ช่องค้นหาของเราแทนของ VitePress
+  // ใช้ component ของเราแทนของ VitePress
   // https://vitepress.dev/guide/extending-default-theme#overriding-internal-components
   vite: {
     resolve: {
       alias: [
+        // ช่องค้นหา
         {
           find: /^.*\/VPNavBarSearch\.vue$/,
           replacement: fileURLToPath(new URL('./theme/components/NavSearch.vue', import.meta.url))
+        },
+        // จอเล็ก: ปุ่ม ☰ ในแถบบน แทนแถบ "เมนู / ในหน้านี้"
+        {
+          find: /^.*\/VPLocalNav\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/MobileNav.vue', import.meta.url))
         }
       ]
     }

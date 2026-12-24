@@ -10,9 +10,15 @@ import '@fontsource/roboto/700.css'
 
 import './style.css'
 import Breadcrumb from './components/Breadcrumb.vue'
+import SidebarTop from './components/SidebarTop.vue'
 
 export default {
   extends: DefaultTheme,
-  // แทรกแถบนำทางไว้เหนือเนื้อหาของทุกหน้า
-  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(Breadcrumb) })
+  Layout: () =>
+    h(DefaultTheme.Layout, null, {
+      // แถบนำทางเหนือเนื้อหาของทุกหน้า
+      'doc-before': () => h(Breadcrumb),
+      // เมนูด้านข้าง: โลโก้บนสุด (เฉพาะจอเล็ก)
+      'sidebar-nav-before': () => h(SidebarTop)
+    })
 }

@@ -229,9 +229,16 @@ svg {
 
 .open-btn {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
   color: var(--vp-c-text-1);
+  transition: border-color 0.2s;
+}
+
+.open-btn:hover {
+  border-color: var(--vp-c-brand-1);
 }
 
 .open-btn svg {
@@ -385,6 +392,11 @@ kbd {
 
   .open-btn {
     display: flex;
+  }
+
+  /* ตอนช่องค้นหาขยายเต็มแถบ ซ่อนปุ่มแว่นขยาย ไม่ให้กรอบโผล่ซ้อนอยู่ข้างหลัง */
+  .NavSearch.expanded .open-btn {
+    visibility: hidden;
   }
 
   .box {
