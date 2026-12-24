@@ -4,9 +4,11 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useData, useRouter } from 'vitepress'
 import localSearchIndex from '@localSearchIndex'
+import { useText } from '../i18n'
 
 const { theme, localeIndex } = useData()
 const router = useRouter()
+const t = useText()
 
 const root = ref(null)
 const input = ref(null)
@@ -16,10 +18,12 @@ const expanded = ref(false) // จอเล็ก: กดไอคอนแล�
 const active = ref(0)
 const docs = shallowRef([])
 
+// ข้อมูลค้นหาแยกตามภาษา (หน้าอังกฤษค้นเฉพาะหน้าอังกฤษ หน้าไทยค้นเฉพาะหน้าไทย)
 async function loadIndex() {
   if (docs.value.length) return
-  const mod = await localSearchIndex[localeIndex.value]?.()
-  if (!mod) return
+  const locale = localeIndex.value
+  const mod = await localSearchIndex[locale]?.()
+  if (!mod || locale !== localeIndex.value) return // ระหว่างรอโหลด ผู้ใช้สลับภาษาไปแล้ว
   const data = JSON.parse(mod.default)
   docs.value = Object.entries(data.documentIds).map(([key, id]) => {
     const f = data.storedFields[key] || {}
@@ -62,6 +66,12 @@ const showPanel = computed(() => open.value && words.value.length > 0)
 watch(query, () => {
   active.value = 0
   open.value = true
+})
+
+// สลับภาษาแล้ว ล้างข้อมูลค้นหาของภาษาเดิมทิ้ง แล้วโหลดของภาษาใหม่
+watch(localeIndex, () => {
+  docs.value = []
+  if (open.value) loadIndex()
 })
 
 function crumbs(r) {
@@ -162,7 +172,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="root" class="NavSearch" :class="{ expanded }">
-    <button class="open-btn" type="button" aria-label="ค้นหา" @click="focusInput">
+    <button class="open-btn" type="button" :aria-label="t.search" @click="focusInput">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
     </button>
 
@@ -172,8 +182,8 @@ onUnmounted(() => {
         ref="input"
         v-model="query"
         type="text"
-        placeholder="ค้นหา..."
-        aria-label="ค้นหาในเว็บ"
+        :placeholder="t.searchPlaceholder"
+        :aria-label="t.searchLabel"
         autocomplete="off"
         spellcheck="false"
         role="combobox"
@@ -182,11 +192,11 @@ onUnmounted(() => {
         @focus="focusInput"
         @keydown="onKeydown"
       />
-      <span v-if="words.length" class="count">{{ results.length }} รายการ</span>
+      <span v-if="words.length" class="count">{{ t.resultCount(results.length) }}</span>
       <span v-else class="keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
     </div>
 
-    <div v-if="showPanel" id="nav-search-results" class="panel" role="listbox" aria-label="ผลการค้นหา">
+    <div v-if="showPanel" id="nav-search-results" class="panel" role="listbox" :aria-label="t.resultsLabel">
       <a
         v-for="(r, i) in results"
         :key="r.id"
@@ -205,7 +215,7 @@ onUnmounted(() => {
         </span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
-      <p v-if="!results.length" class="empty">ไม่เจอคำนี้ในเว็บ</p>
+      <p v-if="!results.length" class="empty">{{ t.noResults }}</p>
     </div>
   </div>
 </template>

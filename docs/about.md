@@ -1,45 +1,45 @@
-# 🐱 เกี่ยวกับฉัน
+# 🐱 About me
 
-Jr. Software Developer ที่ใช้เวลาหลังเลิกงานฝึกสาย DevOps และความปลอดภัยของระบบ {.lead}
+Jr. Software Developer who spends evenings after work practicing DevOps and system security {.lead}
 
-## เรื่องของผม
+## My story
 
-ผมจบปริญญาตรีบริหารธุรกิจบัณฑิต สาขาการเป็นผู้ประกอบการดิจิทัล ระหว่างเรียนก็หัดเขียนโปรแกรมเองเพราะชอบ จนปี 4 เทอม 2 ได้ฝึกงานตำแหน่ง developer แล้วยิ่งชอบมากขึ้น พอเรียนจบเลยตั้งใจมาสายนี้เต็มตัว
+I have a bachelor's degree in Business Administration, majoring in Digital Entrepreneurship. At university I taught myself to code because I enjoyed it. In my final semester I did an internship as a developer and liked it even more, so after graduating I decided to go all in on this path.
 
-ตอนนี้ผมเป็น developer คนเดียวของบริษัท เลยต้องดูแลเองทุกอย่าง ตั้งแต่เขียนโค้ด ไปจนถึง server, deploy และ backup
+Now I'm the only developer at my company, so I look after everything myself, from writing code to servers, deploys and backups.
 
-พอได้ดูแลระบบจริง ก็เริ่มเห็นว่าโค้ดอย่างเดียวยังไม่พอ ถ้า deploy ไม่ดี ไม่มี backup หรือตั้งค่าความปลอดภัยไม่ครบ ระบบก็พังได้ บวกกับเป็นคนชอบเรื่อง hardware อยู่แล้ว ชอบประกอบคอมและเครื่อง server เอง ผมเลยอยากเก่งด้านนี้จริงจัง
+Once I was running real systems, I saw that code alone isn't enough. A bad deploy, no backups or missing security settings can bring a system down. I also love hardware and build my own PCs and servers, so I want to get really good at this side of the work.
 
 <!-- รูปประกอบเครื่อง: กดที่รูปเพื่อดูรูปใหญ่ หน้าตาตั้งไว้ใน style.css หัวข้อ .gallery -->
 <div class="gallery">
-  <a href="/images/build-1.webp" target="_blank" rel="noreferrer"><img src="/images/build-1.webp" alt="ติดชุดระบายความร้อนบนเมนบอร์ด" width="760" height="900" loading="lazy"></a>
-  <a href="/images/build-2.webp" target="_blank" rel="noreferrer"><img src="/images/build-2.webp" alt="เคสกับ power supply ก่อนประกอบ" width="900" height="900" loading="lazy"></a>
-  <a href="/images/build-3.webp" target="_blank" rel="noreferrer"><img src="/images/build-3.webp" alt="ลงเมนบอร์ดในเคสเรียบร้อย" width="900" height="785" loading="lazy"></a>
+  <a href="/images/build-1.webp" target="_blank" rel="noreferrer"><img src="/images/build-1.webp" alt="CPU cooler mounted on the motherboard" width="760" height="900" loading="lazy"></a>
+  <a href="/images/build-2.webp" target="_blank" rel="noreferrer"><img src="/images/build-2.webp" alt="Case and power supply before the build" width="900" height="900" loading="lazy"></a>
+  <a href="/images/build-3.webp" target="_blank" rel="noreferrer"><img src="/images/build-3.webp" alt="Motherboard installed in the case" width="900" height="785" loading="lazy"></a>
 </div>
 
-ประกอบเครื่องเอง ตั้งแต่ CPU ลง MB ติดพัดลมระบายความรอด เดินสายไฟ จนลงเคส {.caption}
+I build my own machines: CPU onto the motherboard, the cooler, the cables, then into the case {.caption}
 
-## ฝึกยังไง
+## How I practice
 
-- <span class="i">⏰</span> ฝึกหลังเลิกงานวันละประมาณ 1 ชั่วโมง บน VM ที่บ้านและ AWS
-- <span class="i">🔧</span> ประกอบคอมและ server เอง ตั้งแต่ hardware ไปจนถึงลง OS และสร้าง VM
-- <span class="i">📖</span> อ่านเอกสารของเครื่องมือทุกตัวให้เข้าใจก่อนใช้จริง
-- <span class="i">✍️</span> เขียนไฟล์ฝั่ง DevOps เองตั้งแต่หน้าเปล่า
-- <span class="i">🔁</span> ทำโปรเจกต์ซ้ำตั้งแต่ต้นหลายรอบ ให้เข้าใจและจำได้มากขึ้น
-- <span class="i">💼</span> เอาสิ่งที่ฝึกไปใช้ในงานจริงด้วย เช่น Docker, CI/CD และ Grafana
-- <span class="i">📝</span> เจอปัญหาอะไรก็จดไว้ ทั้งสาเหตุและวิธีแก้ (อ่านได้ในหน้าผลงาน)
+- <span class="i">⏰</span> About 1 hour a day after work, on VMs at home and on AWS
+- <span class="i">🔧</span> I build my own PCs and servers, from the hardware to installing the OS and creating VMs
+- <span class="i">📖</span> I read the docs of every tool so I understand it before I use it for real
+- <span class="i">✍️</span> I write the DevOps files myself, starting from a blank page
+- <span class="i">🔁</span> I rebuild projects from scratch several times to understand them better and remember more
+- <span class="i">💼</span> I use what I learn at work too, like Docker, CI/CD and Grafana
+- <span class="i">📝</span> I write down every problem I hit, with the cause and the fix (see the project pages)
 {.iconlist}
 
-## กำลังมองหา
+## Looking for
 
-ตำแหน่ง Junior DevOps หรือ DevSecOps ที่ได้ดูแล CI/CD, container และความปลอดภัยของระบบ {.callout}
+A Junior DevOps or DevSecOps role where I can work on CI/CD, containers and system security {.callout}
 
-## ติดต่อ
+## Contact
 
-<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของ LinkedIn, อีเมล และ Resume เป็นลิงก์จริง (ชุดเดียวกับหน้าแรก) -->
+<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของ LinkedIn, Email และ Resume เป็นลิงก์จริง (ชุดเดียวกับหน้าแรก) -->
 <div class="tiles contact">
-  <a href="#"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>ดูประวัติการทำงาน</small></a>
-  <a href="#"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>อีเมล</b><small>ทักมาคุยเรื่องงาน</small></a>
-  <a href="#"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>ดาวน์โหลดไฟล์ PDF</small></a>
+  <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353?utm_source=share_via&utm_content=profile&utm_medium=member_android"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>See my work history</small></a>
+  <a href="#"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>Email</b><small>Message me about a job</small></a>
+  <a href="#"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>Download the PDF</small></a>
   <a href="https://github.com/nemeow0w0" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/github.png" alt=""></span><b>GitHub</b><small>nemeow0w0</small></a>
 </div>

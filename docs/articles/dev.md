@@ -1,9 +1,9 @@
 # 💻 Dev
 
-เรื่องเขียนโปรแกรม เล่าแบบเข้าใจง่าย {.lead}
+Programming topics, explained simply {.lead}
 
-## เร็วๆ นี้
+## Coming soon
 
-- ลบไฟล์ใน git แล้ว ทำไมยังย้อนดูได้
-- Docker คือกล่องส่งของ
-- HTTP กับ HTTPS ต่างกันตรงไหน
+- I deleted a file in git, so why can I still see it?
+- Docker is like a shipping box
+- What's the difference between HTTP and HTTPS?

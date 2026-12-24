@@ -1,9 +1,9 @@
 # 🧰 Tools
 
-เครื่องมือที่ใช้จริงและชอบ {.lead}
+Tools I really use and like {.lead}
 
-## เร็วๆ นี้
+## Coming soon
 
-- gitleaks: หารหัสที่เผลอ commit ลง git
-- Trivy: ดูว่า image ที่ใช้มีช่องโหว่ไหม
-- extension ของ VS Code ที่ใช้ทุกวัน
+- gitleaks: find secrets that were committed to git by mistake
+- Trivy: check if an image has known vulnerabilities
+- VS Code extensions I use every day

@@ -4,11 +4,13 @@
 // - ปุ่ม ✕ ลอยอยู่ขวามือของเมนูตอนเปิด
 // Layout ของ VitePress ส่ง open มาให้ และรอฟัง open-menu อยู่แล้ว
 import { useSidebar } from 'vitepress/theme'
+import { useText } from '../i18n'
 
 defineProps({ open: Boolean })
 const emit = defineEmits(['open-menu'])
 
 const { hasSidebar } = useSidebar()
+const t = useText()
 
 // Layout ไม่ได้ส่งฟังก์ชันปิดมาให้ จึงปิดด้วยการกดพื้นหลังมืด ซึ่ง VitePress ปิดเมนูให้อยู่แล้ว
 function close() {
@@ -21,7 +23,7 @@ function close() {
     <button
       class="menu"
       type="button"
-      aria-label="เปิดเมนู"
+      :aria-label="t.openMenu"
       aria-controls="VPSidebarNav"
       :aria-expanded="open"
       @click="emit('open-menu')"
@@ -30,7 +32,7 @@ function close() {
     </button>
 
     <Transition name="fade">
-      <button v-if="open" class="close" type="button" aria-label="ปิดเมนู" @click="close">
+      <button v-if="open" class="close" type="button" :aria-label="t.closeMenu" @click="close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </Transition>

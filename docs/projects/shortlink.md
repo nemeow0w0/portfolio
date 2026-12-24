@@ -1,56 +1,56 @@
 # 🔗 shortlink
 
-เว็บย่อลิงก์ยาวให้สั้น พร้อมนับว่ามีคนคลิกกี่ครั้ง {.lead}
+Turns long links into short ones and counts how many times each one is clicked {.lead}
 
-[ดูโค้ดบน GitHub →](https://github.com/nemeow0w0/shortlink)
+[View the code on GitHub →](https://github.com/nemeow0w0/shortlink)
 
-## ที่มา
+## Why I built it
 
-อยากฝึกทำระบบที่มีหลายส่วนคุยกัน (หน้าเว็บ, api, ฐานข้อมูล) แล้วเปิดใช้ผ่าน HTTPS บน Kubernetes เลยเลือกแอปที่ง่าย จะได้โฟกัสที่ฝั่ง DevOps เต็มที่
+I wanted to practice a system with several parts talking to each other (web page, api, database) and serve it over HTTPS on Kubernetes. I picked a simple app so I could focus fully on the DevOps side.
 
-## ทำงานยังไง
+## How it works
 
 <!-- แผนภาพ: แก้ข้อความในกล่องได้เลย หน้าตาตั้งไว้ใน style.css หัวข้อ .flow -->
 <div class="flow">
-  <div class="node"><img src="/icons/browser.svg" alt=""><b>ผู้ใช้</b><small>เบราว์เซอร์</small></div>
-  <div class="arrow down">HTTPS ผ่าน Traefik</div>
+  <div class="node"><img src="/icons/browser.svg" alt=""><b>User</b><small>browser</small></div>
+  <div class="arrow down">HTTPS via Traefik</div>
   <div class="node"><img src="/icons/nginx.png" alt=""><b>web</b><small>nginx ×2</small></div>
-  <div class="arrow down">/api/ และ /s/</div>
+  <div class="arrow down">/api/ and /s/</div>
   <div class="node main"><img src="/icons/nodejs.png" alt=""><b>api</b><small>Node.js ×2</small></div>
-  <div class="branch">เก็บลิงก์</div>
-  <div class="node side"><img src="/icons/redis.svg" alt=""><b>Redis</b><small>ลิงก์และคลิก</small></div>
+  <div class="branch">store links</div>
+  <div class="node side"><img src="/icons/redis.svg" alt=""><b>Redis</b><small>links and clicks</small></div>
 </div>
 
-ใส่ลิงก์ยาวแล้วได้ลิงก์สั้นกลับมา เวลามีคนเปิดลิงก์สั้น api จะนับคลิกเพิ่ม แล้วพาไปหน้าจริง ข้อมูลทั้งหมดเก็บใน Redis
+Paste a long link and get a short one back. When someone opens the short link, the api counts one more click and sends them to the real page. All the data is kept in Redis.
 
-![หน้าเว็บ shortlink ตอนย่อลิงก์](/images/shortlink-web.webp){.shot width=720 height=373 loading=lazy}
+![shortlink web page after shortening a link](/images/shortlink-web.webp){.shot width=720 height=373 loading=lazy}
 
-ย่อลิงก์แล้วลองเปิดลิงก์สั้น 3 ครั้ง ระบบนับได้ 3 คลิก {.caption}
+I shortened a link and opened the short link 3 times. It counted 3 clicks {.caption}
 
-## ความปลอดภัยที่ใส่
+## Security
 
-- container ไม่รันด้วย root
-- NetworkPolicy ให้คุยกันได้แค่ web → api → Redis ทางอื่นปิดหมด
-- Redis มีรหัสผ่าน และรหัสไม่อยู่ใน Git
-- CI ตรวจด้วย Gitleaks และ Trivy ก่อน push image
+- Containers don't run as root
+- NetworkPolicy allows only web → api → Redis. Everything else is blocked
+- Redis has a password, and the password isn't in Git
+- CI checks with Gitleaks and Trivy before pushing images
 
-## ลองทดสอบดู
+## What I tested
 
-- ปิด Redis ชั่วคราว → api ขึ้นว่ายังไม่พร้อม แต่ไม่ restart และกลับมาเองเมื่อ Redis กลับมา
-- pod อื่นต่อตรงไปหา api หรือ Redis → โดนบล็อก
-- เปิดผ่าน http → เด้งไป https เอง
+- Stopped Redis for a while → the api said "not ready" but didn't restart, and came back on its own when Redis did
+- Other pods connected straight to the api or Redis → blocked
+- Opened the site over http → sent to https automatically
 
-## ปัญหาที่เจอระหว่างทำ
+## Problems I ran into
 
-### เข้าผ่าน https แต่ api เห็นเป็น http
+### Visited over https, but the api saw http
 
-สาเหตุคือ nginx ที่อยู่ตรงกลางไปเขียนทับค่าที่ Traefik บอกว่าคนใช้เข้ามาทาง https เลยแก้ให้ nginx ส่งต่อค่าเดิมจาก Traefik แทน
+The nginx in the middle was overwriting the value where Traefik says the user came in over https. I changed nginx to pass on Traefik's original value instead.
 
-### Trivy เจอช่องโหว่ 27 ตัวใน image ของ web
+### Trivy found 27 vulnerabilities in the web image
 
-สาเหตุคือ image nginx ที่ใช้อยู่เลิกพัฒนาไปแล้ว เลยไม่มีใครแก้ช่องโหว่ให้ เปลี่ยนไปใช้ image ตัวที่ยังมีคนดูแลอยู่ แล้วเหลือ 0
+The nginx image I was using was no longer maintained, so nobody was fixing its vulnerabilities. I switched to an image that is still maintained, and the count dropped to 0.
 
-## เครื่องมือที่ใช้
+## Tools used
 
 - ![](/icons/nginx.png) nginx
 - ![](/icons/nodejs.png) Node.js
