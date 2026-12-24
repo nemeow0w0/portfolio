@@ -1,63 +1,63 @@
 # 🔒 headercheck
 
-ใส่ URL ของเว็บ แล้วได้เกรด A ถึง F ว่าตั้งค่าความปลอดภัยไว้ดีแค่ไหน {.lead}
+Enter a website's URL and get a grade from A to F for how well its security is set up {.lead}
 
-[ดูโค้ดบน GitHub →](https://github.com/nemeow0w0/headercheck)
+[View the code on GitHub →](https://github.com/nemeow0w0/headercheck)
 
-## ที่มา
+## Why I built it
 
-เว็บส่วนใหญ่ใช้งานได้ปกติ แต่มักลืมตั้ง security header ที่ช่วยกันการโจมตีพื้นฐาน เช่น โดนเอาเว็บไปซ้อนใน iframe หรือโดนบังคับให้กลับไปใช้ http ผมเลยทำตัวนี้ไว้เช็คแบบเร็วๆ และเอาไว้ตรวจเว็บของตัวเองด้วย
+Most websites work fine, but many forget the security headers that stop basic attacks, like putting the site inside an iframe or forcing it back to plain http. I built this for quick checks, and to check my own sites too.
 
-## ทำงานยังไง
+## How it works
 
 <!-- แผนภาพ: แก้ข้อความในกล่องได้เลย หน้าตาตั้งไว้ใน style.css หัวข้อ .flow -->
 <div class="flow">
-  <div class="node"><img src="/icons/browser.svg" alt=""><b>ผู้ใช้</b><small>ใส่ URL ที่หน้าเว็บ</small></div>
-  <div class="arrow down">HTTPS ผ่าน Traefik</div>
+  <div class="node"><img src="/icons/browser.svg" alt=""><b>User</b><small>enters a URL</small></div>
+  <div class="arrow down">HTTPS via Traefik</div>
   <div class="node"><img src="/icons/nginx.png" alt=""><b>web</b><small>nginx ×2</small></div>
   <div class="arrow down">/api/</div>
   <div class="node"><img src="/icons/python.svg" alt=""><b>api</b><small>Python ×2</small></div>
-  <div class="branch">บันทึก</div>
-  <div class="node side"><img src="/icons/postgresql.png" alt=""><b>Postgres</b><small>งานและผล</small></div>
-  <div class="arrow up">ดึงงาน / ส่งผล</div>
-  <div class="node main"><img src="/icons/go.svg" alt=""><b>worker</b><small>Go · ตรวจเว็บ</small></div>
-  <div class="branch">สแกน</div>
-  <div class="node side"><img src="/icons/globe.svg" alt=""><b>เว็บ</b><small>ที่ถูกสแกน</small></div>
+  <div class="branch">save</div>
+  <div class="node side"><img src="/icons/postgresql.png" alt=""><b>Postgres</b><small>jobs and results</small></div>
+  <div class="arrow up">get jobs / send results</div>
+  <div class="node main"><img src="/icons/go.svg" alt=""><b>worker</b><small>Go · checks sites</small></div>
+  <div class="branch">scan</div>
+  <div class="node side"><img src="/icons/globe.svg" alt=""><b>Website</b><small>being scanned</small></div>
 </div>
 
-ผู้ใช้ใส่ URL ที่หน้าเว็บ api รับไว้เป็นงานใน Postgres แล้ว worker มาดึงงานไปเช็คเว็บนั้น ดูว่าใช้ https ไหม cert ถูกต้องไหม มี security header ครบไหม แล้วส่งคะแนนกลับไปแสดงบนหน้าเว็บ
+The user enters a URL on the web page. The api saves it as a job in Postgres. The worker picks up the job and checks that site: does it use https, is the cert valid, are all the security headers there. Then it sends the score back to show on the web page.
 
-![ผลสแกนเว็บ kernel.org ได้เกรด A](/images/headercheck-report.webp){.shot width=880 height=703 loading=lazy}
+![Scan result for kernel.org with grade A](/images/headercheck-report.webp){.shot width=880 height=703 loading=lazy}
 
-ผลสแกน www.kernel.org ได้ A (95) เสียคะแนนข้อเดียวเพราะไม่มี Permissions-Policy {.caption}
+Scan of www.kernel.org: A (95). It lost points on one check only, because it has no Permissions-Policy {.caption}
 
-## ความปลอดภัยที่ใส่
+## Security
 
-- worker จะไม่ยอมไปเปิด URL ที่ชี้เข้าเครื่องภายใน เช่น db กันคนนอกใช้ระบบนี้เป็นทางผ่านเข้าเครือข่ายเรา (SSRF)
-- nginx ใส่ security header ครบ และจำกัดการเรียก `/api/` ถ้ายิงรัวเกินจะโดนตอบ 429
-- container ไม่รันด้วย root และไฟล์ระบบอ่านได้อย่างเดียว
-- ใน Kubernetes ใช้ NetworkPolicy ปิดทั้งขาเข้าและขาออก มีแค่ worker ที่ออกอินเทอร์เน็ตได้
-- CI ตรวจด้วย Gitleaks และ Trivy ก่อน push image
+- The worker won't open URLs that point to internal machines, like the db, so outsiders can't use this system as a way into our network (SSRF)
+- nginx sets all the security headers and limits calls to `/api/`. Too many calls in a row get a 429
+- Containers don't run as root, and their file systems are read-only
+- In Kubernetes, NetworkPolicy blocks both incoming and outgoing traffic. Only the worker can reach the internet
+- CI checks with Gitleaks and Trivy before pushing images
 
-## ลองทดสอบดู
+## What I tested
 
-- สแกนเว็บตัวเอง → ได้ B (85)
-- เรียก `/api/` รัว 20 ครั้ง → ผ่าน 11 ครั้ง ที่เหลือโดน 429
-- เรียก `/internal/` จากข้างนอก → 403
-- ให้ web ต่อไปหา db ตรงๆ → โดนบล็อก
-- restore จาก backup → ข้อมูลกลับมาครบถึงรอบที่ backup ไว้
+- Scanned my own site → B (85)
+- Called `/api/` 20 times fast → 11 passed, the rest got 429
+- Called `/internal/` from outside → 403
+- Made web connect straight to the db → blocked
+- Restored from a backup → the data came back up to the last backup
 
-## ปัญหาที่เจอระหว่างทำ
+## Problems I ran into
 
-### สแกนเว็บตัวเองได้แค่ C
+### My own site only got a C
 
-ครั้งแรกที่ลองให้ระบบตรวจเว็บตัวเองได้แค่ C (70) เพราะยังไม่มี HSTS พอเพิ่มใน nginx ก็ขึ้นเป็น B (85) ที่ไม่ถึง A เพราะใช้ cert เซ็นเอง ถ้าใช้โดเมนจริงกับ Let's Encrypt จะได้ A
+The first time I scanned my own site, it got only C (70) because it had no HSTS. After I added it in nginx, it went up to B (85). It isn't an A because it uses a self-signed cert. With a real domain and Let's Encrypt, it would get an A.
 
-### Trivy เจอช่องโหว่ในของที่ไม่ได้ติดตั้ง
+### Trivy found a vulnerability in something I didn't install
 
-Trivy เจอ setuptools รุ่นที่มีช่องโหว่ใน image ของ api ทั้งที่ผมไม่ได้ติดตั้งเอง สาเหตุคือ pip แถมมาในตัว และแอปไม่ได้ใช้ pip ตอนรันอยู่แล้ว เลยลบ pip ออกจาก image ไปเลย
+Trivy found a vulnerable version of setuptools in the api image, even though I never installed it. It came bundled with pip, and the app doesn't use pip when it runs anyway. So I removed pip from the image.
 
-## เครื่องมือที่ใช้
+## Tools used
 
 - ![](/icons/nginx.png) nginx
 - ![](/icons/python.svg) Python

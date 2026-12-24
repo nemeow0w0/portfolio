@@ -1,12 +1,16 @@
 <script setup>
 // โลโก้ + ชื่อเว็บ บนสุดของเมนูด้านข้าง (แสดงเฉพาะจอเล็ก เพราะจอใหญ่มีอยู่ในแถบบนแล้ว)
+import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
-const { site, theme } = useData()
+const { site, theme, localeIndex } = useData()
+
+// หน้าแรกของภาษาที่เปิดอยู่: อังกฤษ = / ไทย = /th/
+const home = computed(() => site.value.locales[localeIndex.value]?.link || '/')
 </script>
 
 <template>
-  <a class="SidebarTop" :href="withBase('/')">
+  <a class="SidebarTop" :href="withBase(home)">
     <img v-if="theme.logo" :src="withBase(theme.logo)" alt="" width="32" height="32" />
     <span>{{ site.title }}</span>
   </a>

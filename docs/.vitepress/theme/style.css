@@ -702,6 +702,13 @@
     padding-left: 36px;
   }
 
+  /* จอแคบมาก (ต่ำกว่า 340px): ซ่อนชื่อเว็บ เหลือแค่โลโก้ ไม่ให้ไอคอน GitHub ล้นจอ */
+  @media (max-width: 339px) {
+    .VPNav .VPNavBarTitle .title span {
+      display: none;
+    }
+  }
+
   /* เมนูเลื่อนออกจากซ้าย */
   .VPSidebar {
     padding: 20px 20px 24px;
