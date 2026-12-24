@@ -36,9 +36,9 @@ Jr. Software Developer ที่ใช้เวลาหลังเลิกง
 
 ## ติดต่อ
 
-<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของ LinkedIn, อีเมล และ Resume เป็นลิงก์จริง (ชุดเดียวกับหน้าแรก) -->
+<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของอีเมล และ Resume เป็นลิงก์จริง (ชุดเดียวกับหน้าแรก) -->
 <div class="tiles contact">
-  <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353?utm_source=share_via&utm_content=profile&utm_medium=member_android"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>ดูประวัติการทำงาน</small></a>
+  <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>ดูประวัติการทำงาน</small></a>
   <a href="#"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>อีเมล</b><small>ทักมาคุยเรื่องงาน</small></a>
   <a href="#"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>ดาวน์โหลดไฟล์ PDF</small></a>
   <a href="https://github.com/nemeow0w0" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/github.png" alt=""></span><b>GitHub</b><small>nemeow0w0</small></a>

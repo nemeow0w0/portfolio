@@ -104,9 +104,9 @@ Tools I built myself, with notes on the real problems I hit and how I fixed them
 
 Want to talk about a job or share ideas? Feel free to reach out.
 
-<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของ LinkedIn, Email และ Resume เป็นลิงก์จริง (ทั้งหน้าอังกฤษและหน้าไทย) -->
+<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของ Email และ Resume เป็นลิงก์จริง (ทั้งหน้าอังกฤษและหน้าไทย) -->
 <div class="tiles contact">
-  <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353?utm_source=share_via&utm_content=profile&utm_medium=member_android"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>See my work history</small></a>
+  <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>See my work history</small></a>
   <a href="#"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>Email</b><small>Message me about a job</small></a>
   <a href="#"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>Download the PDF</small></a>
   <a href="https://github.com/nemeow0w0" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/github.png" alt=""></span><b>GitHub</b><small>nemeow0w0</small></a>
