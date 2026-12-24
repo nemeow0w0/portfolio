@@ -87,7 +87,7 @@ Jr. Software Developer ที่กำลังต่อยอดสู่สา
 **Jr. Software Developer** · พ.ค. 2026 – ปัจจุบัน
 
 - เป็น developer คนเดียวในบริษัท ดูแลเองตั้งแต่คุยความต้องการ เขียนโค้ด ไปจนระบบขึ้นใช้งานจริง
-- ตั้ง VM บน Hyper-V แล้วให้ GitHub Actions deploy ให้เองทุกครั้งที่ push (self-hosted runner)
+- ตั้ง VM บน Hyper-V แล้วให้ GitHub Actions deploy ให้เองทุกครั้งที่ push เข้า main (self-hosted runner)
 - นำ Docker มาใช้กับระบบที่พัฒนาอยู่ และคอยแก้ไฟล์ CI/CD กับ script deploy เวลามีปัญหา
 - ตั้ง Grafana ดู CPU, RAM และ disk ของ server จะได้รู้ก่อนว่าเครื่องเริ่มหนักหรือ disk ใกล้เต็ม
 - เขียน script สำรองข้อมูลอัตโนมัติ ไม่ต้องคอยมานั่งทำเอง
