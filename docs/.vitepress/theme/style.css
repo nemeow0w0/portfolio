@@ -293,11 +293,38 @@
   }
 }
 
-/* ก่อนหน้า / ถัดไป ท้ายหน้า: ไม่มีกรอบ ใช้ลูกศรแทน (หน้าแรกปิดไว้ด้วย prev/next: false) */
+/* ก่อนหน้า / ถัดไป ท้ายหน้า: การ์ดแบบเดียวกับ .tiles ลูกศรอยู่ด้านข้าง (หน้าแรกปิดไว้ด้วย prev/next: false) */
 .VPDoc .VPDocFooter .pager-link {
-  border: none;
-  border-radius: 0;
-  padding: 8px 0;
+  position: relative;
+  padding: 14px 18px 14px 48px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.VPDoc .VPDocFooter .pager-link.next {
+  padding: 14px 48px 14px 18px;
+}
+
+.VPDoc .VPDocFooter .pager-link::before,
+.VPDoc .VPDocFooter .pager-link::after {
+  position: absolute;
+  top: 50%;
+  font-size: 18px;
+  color: var(--vp-c-text-3);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.VPDoc .VPDocFooter .pager-link.prev::before {
+  content: '←';
+  left: 18px;
+  transform: translateY(-50%);
+}
+
+.VPDoc .VPDocFooter .pager-link.next::after {
+  content: '→';
+  right: 18px;
+  transform: translateY(-50%);
 }
 
 .VPDoc .VPDocFooter .pager-link .desc {
@@ -312,16 +339,101 @@
   color: var(--vp-c-text-1);
 }
 
-.VPDoc .VPDocFooter .pager-link.prev .title::before {
-  content: '← ';
+.VPDoc .VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-brand-1);
 }
 
-.VPDoc .VPDocFooter .pager-link.next .title::after {
-  content: ' →';
-}
-
-.VPDoc .VPDocFooter .pager-link:hover .title {
+.VPDoc .VPDocFooter .pager-link:hover::before,
+.VPDoc .VPDocFooter .pager-link:hover::after {
   color: var(--vp-c-brand-1);
+}
+
+.VPDoc .VPDocFooter .pager-link.prev:hover::before {
+  transform: translate(-4px, -50%);
+}
+
+.VPDoc .VPDocFooter .pager-link.next:hover::after {
+  transform: translate(4px, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPDoc .VPDocFooter .pager-link::before,
+  .VPDoc .VPDocFooter .pager-link::after {
+    transition: none;
+  }
+}
+
+/* รายการพร้อมไอคอน (หน้า About): - <span class="i">⏰</span> ข้อความ แล้วใส่ {.iconlist} ใต้รายการ */
+.vp-doc ul.iconlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px 24px;
+  margin: 16px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc ul.iconlist li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.vp-doc ul.iconlist .i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* รูปเรียงเป็นแถว (หน้า About): ครอปเป็นสี่เหลี่ยมจัตุรัสเท่ากัน กดแล้วเปิดรูปใหญ่ */
+.vp-doc .gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.vp-doc .gallery a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+
+.vp-doc .gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.vp-doc .gallery a:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .gallery img {
+    transition: none;
+  }
+}
+
+/* กล่องเน้นข้อความ: ใส่ {.callout} ท้ายย่อหน้า */
+.vp-doc p.callout {
+  padding: 16px 20px;
+  border: 1px solid rgba(42, 98, 214, 0.2);
+  border-radius: 12px;
+  background: rgba(42, 98, 214, 0.06);
+  color: var(--vp-c-text-1);
 }
 
 /* รายการเครื่องมือแบบป้าย: ใส่ {.chips} บรรทัดถัดจากรายการ */

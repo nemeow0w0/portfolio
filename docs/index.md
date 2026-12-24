@@ -15,7 +15,7 @@ Jr. Software Developer ที่กำลังต่อยอดสู่สา
 </div>
 </div>
 
-ผมดูแลงานพัฒนาระบบตั้งแต่วิเคราะห์ความต้องการ เขียนโค้ด ไปจนถึงจัดการ server / VM, deploy และ monitor ระบบ ด้วยพื้นฐานจากสายการตลาด ทำให้ผมให้ความสำคัญทั้งมุมมองผู้ใช้งานและความเสถียรของระบบ ตอนนี้กำลังโฟกัสงานด้าน **infrastructure, CI/CD และ security** {.intro-text}
+ผมดูแลงานพัฒนาระบบตั้งแต่วิเคราะห์ความต้องการ เขียนโค้ด ไปจนถึงจัดการ server / VM, deploy และ monitor ระบบ ด้วยพื้นฐานด้านธุรกิจ ทำให้ผมให้ความสำคัญทั้งมุมมองผู้ใช้งานและความเสถียรของระบบ ตอนนี้กำลังโฟกัสงานด้าน **infrastructure, CI/CD และ security** {.intro-text}
 
 <div class="intro-actions">
   <a href="https://github.com/nemeow0w0" target="_blank" rel="noreferrer"><img src="/icons/github.png" alt="">GitHub</a>
@@ -86,11 +86,12 @@ Jr. Software Developer ที่กำลังต่อยอดสู่สา
 
 **Jr. Software Developer** · พ.ค. 2026 – ปัจจุบัน
 
-- เป็น developer คนเดียวในบริษัท ดูแลเองตั้งแต่เขียนโค้ดจนระบบขึ้นใช้งานจริง
-- ตั้ง VM บน Hyper-V และ deploy ด้วย GitHub Actions (self-hosted runner)
-- เขียนและแก้ไฟล์ CI/CD กับ script deploy เวลาระบบมีปัญหา
-- เขียน script สำรองข้อมูลอัตโนมัติ
-- ตั้ง server บน Proxmox จัดการ VM และทำระบบ automation ด้วย n8n
+- เป็น developer คนเดียวในบริษัท ดูแลเองตั้งแต่คุยความต้องการ เขียนโค้ด ไปจนระบบขึ้นใช้งานจริง
+- ตั้ง VM บน Hyper-V แล้วให้ GitHub Actions deploy ให้เองทุกครั้งที่ push (self-hosted runner)
+- นำ Docker มาใช้กับระบบที่พัฒนาอยู่ และคอยแก้ไฟล์ CI/CD กับ script deploy เวลามีปัญหา
+- ตั้ง Grafana ดู CPU, RAM และ disk ของ server จะได้รู้ก่อนว่าเครื่องเริ่มหนักหรือ disk ใกล้เต็ม
+- เขียน script สำรองข้อมูลอัตโนมัติ ไม่ต้องคอยมานั่งทำเอง
+- ตั้ง server บน Proxmox แบ่งเป็นหลาย VM และใช้ n8n ช่วยทำงานซ้ำๆ ให้อัตโนมัติ
 
 ## บทความ
 
