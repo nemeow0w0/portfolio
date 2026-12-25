@@ -64,6 +64,7 @@ export default defineConfig({
   title: 'NemeowOwO',
   cleanUrls: true, // /about แทน /about.html
   appearance: false, // ใช้แค่โหมดสว่าง (พื้นขาว)
+  metaChunk: true, // ย้ายข้อมูลเว็บจาก <script> ในหน้า HTML ไปเป็นไฟล์ .js แยก ให้ CSP ไม่ต้องอนุญาต script แบบ inline
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/meow.png' }],
     // emoji: Google ส่งไฟล์แบบที่แต่ละ browser แสดงได้ (ไฟล์ที่โหลดมาเก็บเองขึ้นเป็นช่องว่างบน Chrome ใน Windows)
