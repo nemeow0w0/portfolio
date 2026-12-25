@@ -104,10 +104,11 @@ Jr. Software Developer ที่กำลังต่อยอดสู่สา
 
 อยากคุยเรื่องงาน หรือแลกเปลี่ยนความรู้ ทักมาได้เลยครับ
 
-<!-- TODO ก่อนขึ้นเว็บจริง: เปลี่ยน href="#" ของอีเมล และ Resume เป็นลิงก์จริง (ทั้งหน้าไทยและหน้าอังกฤษ) -->
+<!-- TODO: มี resume เมื่อไหร่ วางไฟล์ไว้ที่ docs/public/resume.pdf แล้วย้ายบรรทัดนี้กลับเข้าไปใน tiles (ทำทั้ง 4 หน้า อังกฤษ + ไทย)
+  <a href="/resume.pdf" target="_blank"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>ดาวน์โหลดไฟล์ PDF</small></a>
+-->
 <div class="tiles contact">
   <a href="https://www.linkedin.com/in/suphawit-somkhong-b0270b353" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/linkedin.svg" alt=""></span><b>LinkedIn</b><small>ดูประวัติการทำงาน</small></a>
-  <a href="#"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>อีเมล</b><small>ทักมาคุยเรื่องงาน</small></a>
-  <a href="#"><span class="icon"><img src="/icons/resume.svg" alt=""></span><b>Resume</b><small>ดาวน์โหลดไฟล์ PDF</small></a>
+  <a href="mailto:contact@nemeow.click"><span class="icon"><img src="/icons/mail.svg" alt=""></span><b>อีเมล</b><small>contact@nemeow.click</small></a>
   <a href="https://github.com/nemeow0w0" target="_blank" rel="noreferrer"><span class="icon"><img src="/icons/github.png" alt=""></span><b>GitHub</b><small>nemeow0w0</small></a>
 </div>
